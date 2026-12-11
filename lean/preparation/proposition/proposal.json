@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, let $\\{\\lvert\\phi_{ij}\\rangle:1\\le i,j\\le n\\}$ be an arbitrary orthonormal locally diagonal orthogonally invariant (LDOI) basis of $\\mathbb C^n\\otimes\\mathbb C^n$.",
+      "id": "dimension-and-labels",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n →\n    let Label := Fin n × Fin n\n    let LocalOperator := Matrix (Fin n) (Fin n) ℂ\n    ∀ (state : Label → Label → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lvert ij\\rangle=\\lvert i\\rangle\\otimes\\lvert j\\rangle$ for the computational basis. Each basis state projector is invariant under conjugation by $O\\otimes O$ for every diagonal sign matrix $O$.",
+      "id": "sign-invariant-support",
+      "lean_fragment": "      (∀ label coord : Label,\n        (if label.1 = label.2 then coord.1 = coord.2\n         else coord = label ∨ coord = (label.2, label.1)) ∨ state label coord = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, after labeling, the $n$ vectors $\\lvert\\phi_{ii}\\rangle$ form an orthonormal basis of the span of the $\\lvert kk\\rangle$, and for each $i<j$ the two vectors $\\lvert\\phi_{ij}\\rangle$ and $\\lvert\\phi_{ji}\\rangle$ form an orthonormal basis of the span of $\\lvert ij\\rangle$ and $\\lvert ji\\rangle$.",
+      "id": "orthonormal-block-bases",
+      "lean_fragment": "      (∀ label other : Label,\n        Finset.univ.sum (fun coord : Label => star (state label coord) * state other coord) =\n          (if label = other then 1 else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal E=\\left\\{\\left(\\frac{1}{n^2},\\lvert\\phi_{ij}\\rangle\\langle\\phi_{ij}\\rvert\\right):1\\le i,j\\le n\\right\\}.\n$$",
+      "id": "uniform-pure-ensemble",
+      "lean_fragment": "            (1 / (n : ℝ)^2) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target takes the supremum of this score over finite-round protocols with arbitrary finite depth and complete local Kraus instruments. Finite-round LOCC measurements are dense in LOCC for this optimization, and the score is continuous in the measurement.",
+      "id": "adaptive-local-instruments",
+      "lean_fragment": "      -- Common depth and width encode finite Kraus trees by padding.\n      let scores : Set ℝ := {score | ∃ (depth width : ℕ), 0 < width ∧\n        ∃ (isAlice : (round : Fin depth) → (Fin round.val → Fin width) → Bool)\n          (kraus : (round : Fin depth) → (Fin round.val → Fin width) →\n            Fin width → LocalOperator)\n          (guess : (Fin depth → Fin width) → Label),\n          (∀ (round : Fin depth) (history : Fin round.val → Fin width),\n            Finset.univ.sum (fun outcome : Fin width =>\n              (kraus round history outcome).conjTranspose * kraus round history outcome) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A measurement reports one ordered pair. For a POVM with effects $M_{ij}$, the average probability of a correct report is $n^{-2}\\sum_{i,j}\\langle\\phi_{ij}\\rvert M_{ij}\\lvert\\phi_{ij}\\rangle$.",
+      "id": "correct-label-score",
+      "lean_fragment": "          score =\n            let productFor (party : Bool) (branch : Fin depth → Fin width) : LocalOperator :=\n              -- Matrices act on column vectors with the latest factor on the left.\n              ((List.ofFn (fun round : Fin depth =>\n                let history (earlier : Fin round.val) : Fin width :=\n                  branch ⟨earlier.val, Nat.lt_trans earlier.isLt round.isLt⟩\n                if isAlice round history = party then kraus round history (branch round)\n                else (1 : LocalOperator))).reverse).prod\n            (1 / (n : ℝ)^2) *\n              Finset.univ.sum (fun branch : Fin depth → Fin width =>\n                let left := productFor true branch\n                let right := productFor false branch\n                let label := guess branch\n                Finset.univ.sum (fun output : Label =>\n                  Complex.normSq (Finset.univ.sum (fun input : Label =>\n                    left output.1 input.1 * right output.2 input.2 * state label input))))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the supremum of the average probability of correctly identifying the state by local operations and classical communication (LOCC) always satisfy\n$$\n\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)\\ge\\frac12\\,?\n$$",
+      "id": "supremum-lower-bound",
+      "lean_fragment": "      (1 / 2 : ℝ) ≤ sSup scores",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22139cb16d8adf2bd4d55dec2916990ec0e41855",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies complex orthonormality, block support, equal priors, adaptive local measurements and the supremum of the probability of a correct guess. Its resolution would decide the universal lower bound asked for in the paper.",
+      "credit": "Nathaniel Johnston and Vincent Russo posed the question after Corollary Fifteen in their April twenty twenty six preprint. They established the two qubit case and the general bound of seven sixteenths. Eric Chitambar and his coauthors established the relation between finite round and general local measurements with classical communication.",
+      "motivation": "Johnston and Russo obtained a dimension independent lower bound of seven sixteenths. They ask whether the least success probability over all dimensions and orthonormal locally diagonal orthogonally invariant bases is already attained by the two qubit Bell basis at one half.",
+      "statement": "For every integer $n\\ge 2$, let $\\{\\lvert\\phi_{ij}\\rangle:1\\le i,j\\le n\\}$ be an arbitrary orthonormal locally diagonal orthogonally invariant (LDOI) basis of $\\mathbb C^n\\otimes\\mathbb C^n$. Form the ensemble\n$$\n\\mathcal E=\\left\\{\\left(\\frac{1}{n^2},\\lvert\\phi_{ij}\\rangle\\langle\\phi_{ij}\\rvert\\right):1\\le i,j\\le n\\right\\}.\n$$\nDoes the supremum of the average probability of correctly identifying the state by local operations and classical communication (LOCC) always satisfy\n$$\n\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)\\ge\\frac12\\,?\n$$",
+      "title": "Does every orthonormal LDOI basis admit a uniform half lower bound for LOCC discrimination?"
+    },
+    "zh": {
+      "contribution": "形式化题面明确复数域上的正交归一、分块支撑、等先验、自适应局部测量和正确猜测概率的上确界。解决该题将确定论文所问的统一下界。",
+      "credit": "内森尼尔·约翰斯顿和文森特·鲁索在二零二六年四月的预印本中于推论十五之后提出本题，并证明了双量子比特情形及十六分之七的统一下界。埃里克·奇坦巴尔及其合作者给出了有限轮与一般局部操作与经典通信测量的关系。",
+      "motivation": "约翰斯顿和鲁索证明了与维数无关的十六分之七下界。他们询问，所有维数与正交归一局部对角正交不变基中的最小成功概率，是否已由成功概率为二分之一的双量子比特贝尔基达到。",
+      "statement": "对每个整数 $n\\ge 2$，任取 $\\mathbb C^n\\otimes\\mathbb C^n$ 的正交归一局部对角正交不变基（LDOI 基）$\\{\\lvert\\phi_{ij}\\rangle:1\\le i,j\\le n\\}$。构造等先验系综\n$$\n\\mathcal E=\\left\\{\\left(\\frac{1}{n^2},\\lvert\\phi_{ij}\\rangle\\langle\\phi_{ij}\\rvert\\right):1\\le i,j\\le n\\right\\}.\n$$\n仅用局部操作与经典通信（LOCC）正确识别状态的平均概率上确界是否总满足\n$$\n\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)\\ge\\frac12\\,?\n$$",
+      "title": "任意正交归一局部对角正交不变基的 LOCC 判别是否都有二分之一下界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211902-2C59-HalfSuccessForLocallyDiagonalOrthogonallyInvariantBases",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and the paper proves that the Bell basis attains one half. Section Two explicitly sets dimension one aside. The protocol model admits depth zero and positive widths.",
+    "correspondence": {
+      "conclusion": "For each admissible basis the supremum of the uniformly averaged probability of correctly identifying the ordered label is at least one half.",
+      "correspondence": "Grouping terminal branch effects by their guesses gives the POVM of the protocol. Finite round LOCC is contained in LOCC, which is contained in the closure of finite round LOCC. Continuity of the score gives identical success suprema.",
+      "definitions": "The diagonal sign conjugations partition product coordinates into the diagonal subspace and the two dimensional swapped coordinate blocks. Support and the complex Gram identity express Equation Fourteen and the orthonormality of Definition Six.",
+      "hypotheses": "Both spaces are complex and have the same arbitrary integer dimension at least two. There is one orthonormal vector per ordered label in the prescribed support block, with equal prior mass on all labels.",
+      "reviewer": "site-review-0lnfK5cMr-K_HXo4v_2N7q71HIQCPRVEjNP3KlIpLl4",
+      "scope": "The question covers minimum error discrimination for arbitrary orthonormal LDOI bases with uniform priors. Example Seventeen separately asks about tightness and the exact value for the specified Fourier family.",
+      "source_statement": "Johnston and Russo ask whether one half is a universal lower bound for all uniform ensembles over orthonormal LDOI bases in the discussion immediately after Corollary Fifteen."
+    },
+    "dependencies": "The Lean file uses Mathlib complex numbers, finite sums, matrices and real suprema. The paper correspondence uses Chitambar and coauthors, Section Two subsection Two, and continuity of the success score.",
+    "domains": "Natural numbers at least two specify the common dimension. Ordered pairs of finite indices label the complex product coordinates and the states. Scores and their supremum are real.",
+    "nonvacuity": "The computational product basis satisfies the support and Gram conditions. A fixed guess gives an achievable score. Complete local instruments bound the total outcome probability for each normalized state by one.",
+    "preparer": "site-publication-22139cb16d8adf2bd4d55dec2916990ec0e41855",
+    "reviewer": "site-review-0lnfK5cMr-K_HXo4v_2N7q71HIQCPRVEjNP3KlIpLl4",
+    "source_sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b",
+    "target_digest": "c8174a4df5c728b2e7edc8f7bc51ed799d75b50b90ec2478eb3fad44f662e759"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Vincent Russo"
+    ],
+    "locator": "Discussion immediately following Corollary Fifteen, pages sixteen and seventeen. See Section Two, subsection Four, and Equation Fourteen for the basis, and Section One, page four, for the success probability.",
+    "path": "README.md",
+    "prior_credit": "Nathaniel Johnston and Vincent Russo posed the question immediately after proving Corollary Fifteen. The second reference provides the relation between finite-round and general LOCC.",
+    "revision": "22139cb16d8adf2bd4d55dec2916990ec0e41855",
+    "sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b"
+  },
+  "source_digest": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b",
+  "sources": {
+    "README.md": {
+      "sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    let Label := Fin n × Fin n\n    let LocalOperator := Matrix (Fin n) (Fin n) ℂ\n    ∀ (state : Label → Label → ℂ),\n      (∀ label coord : Label,\n        (if label.1 = label.2 then coord.1 = coord.2\n         else coord = label ∨ coord = (label.2, label.1)) ∨ state label coord = 0) →\n      (∀ label other : Label,\n        Finset.univ.sum (fun coord : Label => star (state label coord) * state other coord) =\n          (if label = other then 1 else 0)) →\n      -- Common depth and width encode finite Kraus trees by padding.\n      let scores : Set ℝ := {score | ∃ (depth width : ℕ), 0 < width ∧\n        ∃ (isAlice : (round : Fin depth) → (Fin round.val → Fin width) → Bool)\n          (kraus : (round : Fin depth) → (Fin round.val → Fin width) →\n            Fin width → LocalOperator)\n          (guess : (Fin depth → Fin width) → Label),\n          (∀ (round : Fin depth) (history : Fin round.val → Fin width),\n            Finset.univ.sum (fun outcome : Fin width =>\n              (kraus round history outcome).conjTranspose * kraus round history outcome) = 1) ∧\n          score =\n            let productFor (party : Bool) (branch : Fin depth → Fin width) : LocalOperator :=\n              -- Matrices act on column vectors with the latest factor on the left.\n              ((List.ofFn (fun round : Fin depth =>\n                let history (earlier : Fin round.val) : Fin width :=\n                  branch ⟨earlier.val, Nat.lt_trans earlier.isLt round.isLt⟩\n                if isAlice round history = party then kraus round history (branch round)\n                else (1 : LocalOperator))).reverse).prod\n            (1 / (n : ℝ)^2) *\n              Finset.univ.sum (fun branch : Fin depth → Fin width =>\n                let left := productFor true branch\n                let right := productFor false branch\n                let label := guess branch\n                Finset.univ.sum (fun output : Label =>\n                  Complex.normSq (Finset.univ.sum (fun input : Label =>\n                    left output.1 input.1 * right output.2 input.2 * state label input))))}\n      (1 / 2 : ℝ) ≤ sSup scores\n",
+    "state": "preparing",
+    "target_digest": "c8174a4df5c728b2e7edc8f7bc51ed799d75b50b90ec2478eb3fad44f662e759"
+  },
+  "target_id": "proposition"
+}
