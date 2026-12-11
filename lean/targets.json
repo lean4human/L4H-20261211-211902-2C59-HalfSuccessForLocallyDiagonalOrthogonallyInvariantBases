@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211902-2C59-HalfSuccessForLocallyDiagonalOrthogonallyInvariantBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, let $\\{\\lvert\\phi_{ij}\\rangle:1\\le i,j\\le n\\}$ be an arbitrary orthonormal locally diagonal orthogonally invariant (LDOI) basis of $\\mathbb C^n\\otimes\\mathbb C^n$. Form the ensemble\n$$\n\\mathcal E=\\left\\{\\left(\\frac{1}{n^2},\\lvert\\phi_{ij}\\rangle\\langle\\phi_{ij}\\rvert\\right):1\\le i,j\\le n\\right\\}.\n$$\nDoes the supremum of the average probability of correctly identifying the state by local operations and classical communication (LOCC) always satisfy\n$$\n\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)\\ge\\frac12\\,?\n$$",
+          "title": "Does every orthonormal LDOI basis admit a uniform half lower bound for LOCC discrimination?",
+          "value": "The question asks whether the two-qubit Bell basis already realizes the worst success probability across all local dimensions for uniform orthonormal LDOI ensembles."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，任取 $\\mathbb C^n\\otimes\\mathbb C^n$ 的正交归一局部对角正交不变基（LDOI 基）$\\{\\lvert\\phi_{ij}\\rangle:1\\le i,j\\le n\\}$。构造等先验系综\n$$\n\\mathcal E=\\left\\{\\left(\\frac{1}{n^2},\\lvert\\phi_{ij}\\rangle\\langle\\phi_{ij}\\rvert\\right):1\\le i,j\\le n\\right\\}.\n$$\n仅用局部操作与经典通信（LOCC）正确识别状态的平均概率上确界是否总满足\n$$\n\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)\\ge\\frac12\\,?\n$$",
+          "title": "任意正交归一局部对角正交不变基的 LOCC 判别是否都有二分之一下界？",
+          "value": "该问题询问，在各局部维数的等先验正交归一 LDOI 基系综中，双量子比特 Bell 基的成功概率是否已经达到最坏情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Vincent Russo"
+        ],
+        "locator": "Discussion immediately following Corollary Fifteen, pages sixteen and seventeen. See Section Two, subsection Four, and Equation Fourteen for the basis, and Section One, page four, for the success probability.",
+        "path": "README.md",
+        "prior_credit": "Nathaniel Johnston and Vincent Russo posed the question immediately after proving Corollary Fifteen. The second reference provides the relation between finite-round and general LOCC.",
+        "revision": "22139cb16d8adf2bd4d55dec2916990ec0e41855",
+        "sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b"
+      },
+      "state": "preparing",
+      "target_digest": "c8174a4df5c728b2e7edc8f7bc51ed799d75b50b90ec2478eb3fad44f662e759"
+    }
+  }
 }
