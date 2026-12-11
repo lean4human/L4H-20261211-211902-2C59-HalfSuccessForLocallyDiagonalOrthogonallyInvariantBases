@@ -24,6 +24,30 @@
           "value": "该问题询问，在各局部维数的等先验正交归一 LDOI 基系综中，双量子比特 Bell 基的成功概率是否已经达到最坏情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and the paper proves that the Bell basis attains one half. Section Two explicitly sets dimension one aside. The protocol model admits depth zero and positive widths.",
+        "correspondence": {
+          "conclusion": "For each admissible basis the supremum of the uniformly averaged probability of correctly identifying the ordered label is at least one half.",
+          "correspondence": "Grouping terminal branch effects by their guesses gives the POVM of the protocol. Finite round LOCC is contained in LOCC, which is contained in the closure of finite round LOCC. Continuity of the score gives identical success suprema.",
+          "definitions": "The diagonal sign conjugations partition product coordinates into the diagonal subspace and the two dimensional swapped coordinate blocks. Support and the complex Gram identity express Equation Fourteen and the orthonormality of Definition Six.",
+          "hypotheses": "Both spaces are complex and have the same arbitrary integer dimension at least two. There is one orthonormal vector per ordered label in the prescribed support block, with equal prior mass on all labels.",
+          "reviewer": "site-review-0lnfK5cMr-K_HXo4v_2N7q71HIQCPRVEjNP3KlIpLl4",
+          "scope": "The question covers minimum error discrimination for arbitrary orthonormal LDOI bases with uniform priors. Example Seventeen separately asks about tightness and the exact value for the specified Fourier family.",
+          "source_statement": "Johnston and Russo ask whether one half is a universal lower bound for all uniform ensembles over orthonormal LDOI bases in the discussion immediately after Corollary Fifteen."
+        },
+        "dependencies": "The Lean file uses Mathlib complex numbers, finite sums, matrices and real suprema. The paper correspondence uses Chitambar and coauthors, Section Two subsection Two, and continuity of the success score.",
+        "domains": "Natural numbers at least two specify the common dimension. Ordered pairs of finite indices label the complex product coordinates and the states. Scores and their supremum are real.",
+        "evidence": {
+          "audit_sha256": "98e09232c14f05280d76438244d36fd28f85a453c2d353cda99e8ea267838cb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be282c0664908bf75ef99f240caec801407d583d500ca2461208cc0f7f772c04"
+        },
+        "nonvacuity": "The computational product basis satisfies the support and Gram conditions. A fixed guess gives an achievable score. Complete local instruments bound the total outcome probability for each normalized state by one.",
+        "preparer": "site-publication-22139cb16d8adf2bd4d55dec2916990ec0e41855",
+        "reviewer": "site-review-0lnfK5cMr-K_HXo4v_2N7q71HIQCPRVEjNP3KlIpLl4",
+        "source_sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b",
+        "target_digest": "c8174a4df5c728b2e7edc8f7bc51ed799d75b50b90ec2478eb3fad44f662e759"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -35,7 +59,7 @@
         "revision": "22139cb16d8adf2bd4d55dec2916990ec0e41855",
         "sha256": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8174a4df5c728b2e7edc8f7bc51ed799d75b50b90ec2478eb3fad44f662e759"
     }
   }
