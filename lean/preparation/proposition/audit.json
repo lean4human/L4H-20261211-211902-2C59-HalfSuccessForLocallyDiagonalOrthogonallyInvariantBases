@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. Reindexing the paper's one based indices by finite types merely identifies the two label sets.",
+      "clause": "dimension-and-labels",
+      "conclusion": "Each admissible basis in each such dimension receives the same lower bound.",
+      "definitions": "An ordered pair of finite indices describes a product coordinate and labels one candidate state.",
+      "dependencies": "The encoding uses natural numbers, finite index types and the complex field from the Mathlib import.",
+      "hypotheses": "The dimension restriction precedes the support and orthonormality hypotheses on the state family.",
+      "nonvacuity": "Products of standard local basis vectors supply an admissible basis in each dimension.",
+      "quantifiers": "Every local dimension at least two and every complex state family of that dimension are universally quantified.",
+      "scope_and_credit": "The dimensions and arbitrary basis are those of Johnston and Russo in Section Two and the question after Corollary Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule includes dimension two and allows one coordinate within a swapped block to have zero amplitude.",
+      "clause": "sign-invariant-support",
+      "conclusion": "The diagonal block and the swapped coordinate pairs are exactly the support classes in Equation Fourteen. The disjunction forces all other amplitudes to vanish.",
+      "definitions": "The character of simultaneous diagonal signs is trivial on the diagonal and is the product of the two distinct signs on each unordered pair.",
+      "dependencies": "The sign character description gives the paper correspondence. The Lean predicate uses coordinate equality and complex zero.",
+      "hypotheses": "Invariance of a rank one projector makes its vector a simultaneous eigenvector. Its nonzero amplitudes share a single sign character.",
+      "nonvacuity": "Every standard product ket lies in its sign character block and satisfies the support rule for its own label.",
+      "quantifiers": "The support condition applies to every state label and every coordinate.",
+      "scope_and_credit": "Johnston and Russo specify the diagonal sign action and the allowable pure state supports in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension two has one diagonal block and one swapped block, both two dimensional. General complex phases and zero amplitudes are allowed.",
+      "clause": "orthonormal-block-bases",
+      "conclusion": "The families span their assigned blocks by dimension, and together form an orthonormal basis of the entire product space.",
+      "definitions": "Complex conjugation in the first factor and summation over all coordinates give the standard Hermitian inner product.",
+      "dependencies": "The block dimension argument uses disjoint coordinate supports, the Hermitian Gram form and finite dimension.",
+      "hypotheses": "The support predicate assigns exactly as many labels to each block as its dimension. The Gram equation gives an orthonormal family in each block.",
+      "nonvacuity": "The product coordinate unit vectors give a Gram matrix with diagonal entries one and other entries zero.",
+      "quantifiers": "All pairs of state labels enter the Gram identity, including equal labels.",
+      "scope_and_credit": "Definition Six supplies orthonormality. The second vector in Equation Twenty One needs conjugates for general complex coefficients. The target imposes the Gram condition directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two each label has prior one quarter. Both orientations of an off diagonal label and all diagonal labels are included.",
+      "clause": "uniform-pure-ensemble",
+      "conclusion": "The reciprocal of the squared dimension multiplies the total correct branch mass, implementing the uniform prior.",
+      "definitions": "The rank one projector associated with each unit ket is the density operator used in the ensemble.",
+      "dependencies": "Real arithmetic implements the common weight. Born probabilities computed from the ket equal those computed with its projector.",
+      "hypotheses": "The dimension restriction gives a positive denominator, and the normalization is supplied by the Gram identity.",
+      "nonvacuity": "The positive label count and standard product basis give a well defined uniform ensemble.",
+      "quantifiers": "Each ordered label has the same weight, and the number of labels is the square of the local dimension.",
+      "scope_and_credit": "The ensemble notation is defined in the source preliminaries and used explicitly with this weight in Corollary Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero depth tree is a fixed guess. A one outcome identity instrument is admissible.",
+      "clause": "adaptive-local-instruments",
+      "conclusion": "Padding with zero outcomes and identity rounds covers finite trees with varying branch counts and depths. The closure inclusion and continuity equate the finite and full LOCC suprema.",
+      "definitions": "A node applies one complete local Kraus instrument and a terminal history produces one ordered guess.",
+      "dependencies": "The instrument equation uses matrix adjoint, multiplication and finite sums. Chitambar and coauthors supply the closure inclusion in Section Two subsection Two.",
+      "hypotheses": "Refine local outcomes into single Kraus outcomes. The reachable image of each cumulative local map has dimension at most the input dimension. Isometric compression followed by completion on the unused subspace permits square matrices.",
+      "nonvacuity": "One can always choose a fixed ordered label because the local dimension is at least two.",
+      "quantifiers": "All finite depths and positive finite widths are admitted. The acting party and instrument can depend on every preceding outcome.",
+      "scope_and_credit": "Johnston and Russo optimize over LOCC. The finite square Kraus model expresses the corresponding success supremum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leaves with the same guess are grouped together. Empty matrix products are identities and padded zero branches contribute zero.",
+      "clause": "correct-label-score",
+      "conclusion": "Each leaf contributes its probability conditional on the state named by its guess. The uniform average is exactly the correct identification score.",
+      "definitions": "The two local cumulative products act as a tensor product on that ket. Later matrices multiply on the left, and the squared norm gives branch probability.",
+      "dependencies": "The calculation uses finite sums, complex squared norms, local matrix products and the Born rule.",
+      "hypotheses": "The branch effects sum to identity by instrument completeness. Adding the effects for branches with the same guess produces the corresponding POVM effect.",
+      "nonvacuity": "With no measurements, a fixed guess succeeds with one uniform prior. Instrument completeness and unit input norms bound success by one.",
+      "quantifiers": "The objective sums over every history and all output coordinates, using each history's single ordered guess to select its input state.",
+      "scope_and_credit": "The average correct identification objective appears in Johnston and Russo's preliminaries on pages three and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at one half is permitted. The source's Bell example in dimension two attains that value.",
+      "clause": "supremum-lower-bound",
+      "conclusion": "One half is less than or equal to the supremum, preserving the affirmative direction of the original question.",
+      "definitions": "The right hand side is the real supremum of the achievable finite round scores.",
+      "dependencies": "Mathlib supplies the real supremum and the LOCC closure relation transfers the interpretation to full LOCC.",
+      "hypotheses": "A fixed guess makes the score set nonempty. Complete local instruments and normalized states bound it by one.",
+      "nonvacuity": "The standard product basis can be distinguished by separate coordinate measurements with score one.",
+      "quantifiers": "The score supremum is taken separately for every admissible basis and the lower bound is universally quantified over those bases.",
+      "scope_and_credit": "This inequality is the direct question after Corollary Fifteen. Example Seventeen asks a separate equality for a specific Fourier family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be282c0664908bf75ef99f240caec801407d583d500ca2461208cc0f7f772c04",
+  "repository": "lean4human/L4H-20261211-211902-2C59-HalfSuccessForLocallyDiagonalOrthogonallyInvariantBases",
+  "reviewer_operation": "site-review-0lnfK5cMr-K_HXo4v_2N7q71HIQCPRVEjNP3KlIpLl4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the full question after Corollary Fifteen, including the common complex dimension, arbitrary orthonormal LDOI basis, uniform prior, optimization over LOCC and the inequality of one half. The anchors cover support, Gram conditions, uniform weights, complete history dependent local instruments, the correct report score and its real supremum. The finite round correspondence preserves the source supremum, and dimension two remains included.",
+  "source_digest": "80aca572aecfaef4290de8877e397b72a358eb3702317e76fe811cd0e1123c4b",
+  "target_id": "proposition"
+}
